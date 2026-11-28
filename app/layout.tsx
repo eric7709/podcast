@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import QueryProvider from "@/shared/providers/QueryProvider";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -8,31 +9,51 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "The Saner Side Podcast | Hosted by Oga Peter",
+  title: "Lumina Trade | Structured Investment & Portfolio Platform",
   description:
-    "The Saner Side Podcast is a weekly podcast hosted by Oga Peter. Honest conversations on pop culture, careers, money, love and family. New episodes every Wednesday.",
-  keywords: ["The Saner Side Podcast", "Oga Peter", "podcast", "Nigerian podcast", "pop culture", "money", "careers"],
-  authors: [{ name: "Oga Peter" }],
+    "Lumina Trade delivers clear investment plan terms, defined maturity timelines, transparent transfer records, and real-time portfolio tracking.",
+  keywords: [
+    "Lumina Trade",
+    "investment plans",
+    "portfolio management",
+    "crypto and equities",
+    "structured ROI",
+    "trading platform",
+  ],
+  authors: [{ name: "Lumina Trade" }],
   openGraph: {
-    title: "The Saner Side Podcast with Oga Peter",
-    description: "Honest conversations on pop culture, careers, money, love and family. New episodes every Wednesday.",
-    siteName: "The Saner Side Podcast",
+    title: "Lumina Trade | Build a Portfolio You Can Actually Understand",
+    description:
+      "Simple plan terms, clear timelines, and a transparent transaction flow designed to remove friction.",
+    siteName: "Lumina Trade",
     type: "website",
-    images: [{ url: "/host.png", alt: "Oga Peter, host of The Saner Side Podcast" }],
+    images: [
+      {
+        url: "/og-lumina.png",
+        alt: "Lumina Trade Market & Portfolio Overview",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Saner Side Podcast with Oga Peter",
-    description: "Honest conversations on pop culture, careers, money, love and family.",
-    images: ["/host.png"],
+    title: "Lumina Trade | Build a Portfolio You Can Actually Understand",
+    description:
+      "Simple plan terms, clear timelines, and a transparent transaction flow designed to remove friction.",
+    images: ["/og-lumina.png"],
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className={`${poppins.className} min-h-full flex flex-col`}>
-        {children}
+    <html lang="en" className="h-full antialiased scroll-smooth">
+      <body
+        className={`${poppins.className} min-h-full flex flex-col bg-[#F1F5F9] text-slate-700`}
+      >
+        <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
   );
